@@ -1,0 +1,72 @@
+@import "tailwindcss";
+
+*::-webkit-scrollbar{
+    display: none;
+}
+
+.animate-marquee {
+    animation: marquee 30s linear infinite;
+}
+
+.animate-marquee:hover {
+    animation-play-state: paused;
+    background-color: transparent;
+}
+
+@keyframes marquee {
+    0% {
+        transform: translateX(0);
+    }
+    100% {
+        transform: translateX(-50%);
+    }
+}
+
+.card {
+    position: relative;
+    display: flex;
+    place-content: center;
+    place-items: center;
+    padding: 30px;
+    overflow: hidden;
+    cursor: pointer;
+    border-radius: 20px;
+    z-index: 99999;
+}
+
+.card::before {
+    content: "";
+    z-index: -1 !important;
+    position: absolute;
+    width: 350px;
+    height: 130%;
+    background-image: linear-gradient(
+            180deg,
+            rgb(0, 183, 255),
+            rgb(0, 255, 234)
+    ) !important;
+    animation: rotBGimg 5s linear infinite;
+    pointer-events: none;
+}
+.card:hover::before {
+    animation-play-state: paused;
+}
+
+
+@keyframes rotBGimg {
+    from {
+        transform: rotate(0deg);
+    }
+
+    to {
+        transform: rotate(360deg);
+    }
+}
+
+.card::after {
+    content: '';
+    position: absolute;
+    inset: 7px;
+    z-index: -1;
+    border-radius: 15px;
+}
